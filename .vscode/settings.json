@@ -1,0 +1,10 @@
+{
+    "makefile.makefilePath": "./Makefile",
+    "makefile.launchConfigurations": [
+        {
+            "cwd": "/Users/kostyamanoilo/StudioProjects/open_gl_cpp",
+            "binaryPath": "/Users/kostyamanoilo/StudioProjects/open_gl_cpp/myapp",
+            "binaryArgs": []
+        }
+    ]
+}

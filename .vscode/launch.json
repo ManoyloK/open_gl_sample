@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch myapp",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/myapp",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make", // rebuild before running
+            "MIMode": "lldb", // macOS default debugger
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for lldb",
+                    "text": "settings set target.import-commands ~/.lldbinit"
+                }
+            ],
+            "environment": []
+        }
+    ]
+}
