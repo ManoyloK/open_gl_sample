@@ -8,8 +8,18 @@
             "program": "${workspaceFolder}/myapp",
             "args": [],
             "cwd": "${workspaceFolder}",
-            "preLaunchTask": "make", // rebuild before running
-            "MIMode": "lldb", // macOS default debugger
+            "preLaunchTask": "make",
+            "MIMode": "lldb",
+        },
+        {
+            "name": "Launch myapp (ASAN)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/myapp",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "make (ASAN)",
+            "MIMode": "lldb",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for lldb",

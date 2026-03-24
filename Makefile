@@ -3,11 +3,21 @@
 ########################################################################
 
 # Compiler settings - Can be customized.
+# default compiler
 CC = g++
 # include debug symbols
 CXXFLAGS = -std=c++11 -g -Wall -Isources/glfw/include -Isources/glad/include
 CFLAGS = -g
 LDFLAGS = -Lsources/glfw/lib-universal -lglfw3 -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo
+
+# Optional sanitizer (AddressSanitizer).
+# Use SANITIZE=address when invoking make.
+ifeq ($(SANITIZE),address)
+	CC = clang++
+	CXXFLAGS += -fsanitize=address -fno-omit-frame-pointer
+	CFLAGS += -fsanitize=address -fno-omit-frame-pointer
+	LDFLAGS += -fsanitize=address
+endif
 
 # Makefile settings - Can be customized.
 APPNAME = myapp
@@ -60,12 +70,14 @@ $(OBJDIR)/gl.o: $(GLAD_SRC)
 # Cleans complete project
 .PHONY: clean
 clean:
-	$(RM) $(DELOBJ) $(DEP) $(APPNAME)
+	@echo "Cleaning..."
+	@rm -f $(DELOBJ) $(DEP) $(APPNAME)
 
 # Cleans only all files with the extension .d
 .PHONY: cleandep
 cleandep:
-	$(RM) $(DEP)
+	@echo "Cleaning dependency files..."
+	@rm -f $(DEP)
 
 #################### Cleaning rules for Windows OS #####################
 # Cleans complete project

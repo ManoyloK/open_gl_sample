@@ -28,6 +28,34 @@
                 "panel": "shared"
             },
             "dependsOn": "make"
+        },
+        {
+            "label": "make (ASAN)",
+            "type": "shell",
+            "command": "make SANITIZE=address",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "run (ASAN)",
+            "type": "shell",
+            "command": "./myapp",
+            "dependsOn": "make (ASAN)",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared"
+            }
         }
     ]
 }
